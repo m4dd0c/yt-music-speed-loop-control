@@ -1,0 +1,163 @@
+.ytpc-group { display: contents; }
+
+.ytpc-button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #aaaaaa;
+  cursor: pointer;
+}
+.ytpc-button:hover { color: #fff; transform: scale(1.04); }
+.ytpc-button:disabled { opacity: 0.3; cursor: not-allowed; transform: none; color: #aaaaaa; }
+.ytpc-button:focus-visible { outline: 2px solid #fff; border-radius: 4px; }
+.ytpc-button.ytpc-on { color: #ff0000; }
+.ytpc-button.ytpc-on::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+#ytpc-menu {
+  position: fixed;
+  z-index: 9999;
+  width: 272px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #212121;
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.3), 0 6px 8px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 14px;
+}
+#ytpc-menu[hidden] { display: none; }
+#ytpc-menu .ytpc-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; }
+#ytpc-menu output { color: #aaaaaa; font-variant-numeric: tabular-nums; }
+#ytpc-menu button { border: 0; background: transparent; color: #aaaaaa; font: inherit; cursor: pointer; }
+#ytpc-menu button:hover:not(:disabled) { color: #fff; }
+#ytpc-menu button:disabled { opacity: 0.3; cursor: default; }
+#ytpc-menu .ytpc-step { width: 24px; height: 24px; padding: 0; font-size: 18px; }
+#ytpc-speed { flex: 1; min-width: 0; height: 4px; accent-color: #ff0000; cursor: pointer; }
+#ytpc-menu .ytpc-presets { display: flex; gap: 4px; margin: 4px 0 12px; }
+#ytpc-menu .ytpc-chip {
+  flex: 1;
+  padding: 4px 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 12px;
+}
+#ytpc-menu .ytpc-chip:hover { background: rgba(255, 255, 255, 0.15); }
+/* The second selector outranks the generic button hover, which would turn the text white. */
+#ytpc-menu .ytpc-chip[aria-pressed="true"],
+#ytpc-menu .ytpc-chip[aria-pressed="true"]:hover:not(:disabled) { background: #fff; color: #000; }
+#ytpc-menu label.ytpc-row, #ytpc-menu .ytpc-section { padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.1); cursor: pointer; }
+.ytpc-switch {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: #535353;
+  cursor: pointer;
+}
+.ytpc-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+.ytpc-switch:checked { background: #ff0000; }
+.ytpc-switch:checked::after { transform: translateX(16px); }
+#ytpc-menu .ytpc-section { position: relative; margin-top: 8px; cursor: default; }
+#ytpc-menu .ytpc-title { display: flex; align-items: center; gap: 6px; }
+#ytpc-menu #ytpc-info {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 700 11px/14px Georgia, serif;
+}
+#ytpc-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: none;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #3e3e3e;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ytpc-title:has(#ytpc-info:is(:hover, :focus-visible, [aria-expanded="true"])) ~ #ytpc-tip { display: block; }
+#ytpc-ramp[hidden], #ytpc-hint[hidden] { display: none; }
+.ytpc-switch:disabled { opacity: 0.3; cursor: not-allowed; }
+#ytpc-ramp .ytpc-presets { margin-bottom: 4px; }
+#ytpc-menu .ytpc-caption { margin: 8px 0 0; color: #aaaaaa; font-size: 12px; }
+
+/* A-B markers on the progress bar: grey with only A set, yellow once looping. */
+.ytpc-timeline {
+  --ytpc-mark: #aaaaaa;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.ytpc-timeline.ytpc-looping { --ytpc-mark: #ffd600; }
+.ytpc-timeline [hidden] { display: none; }
+.ytpc-range {
+  position: absolute;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  background: var(--ytpc-mark);
+  opacity: 0.75;
+}
+.ytpc-flag {
+  position: absolute;
+  bottom: calc(50% + 6px);
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--ytpc-mark);
+  color: #000;
+  font: 700 10px/14px Roboto, Arial, sans-serif;
+  white-space: nowrap;
+}
+.ytpc-flag::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  width: 2px;
+  height: 8px;
+  background: var(--ytpc-mark);
+}
+/* A hangs left of its point and B right, so a short loop never overlaps them. */
+.ytpc-flag::after { left: var(--ytpc-stem, 0); }
+.ytpc-flag-a { border-bottom-right-radius: 0; }
+.ytpc-flag-b { border-bottom-left-radius: 0; }
+
+/* Keeps A clear of the window edge. */
+#ytpc-a { margin-left: 12px; }

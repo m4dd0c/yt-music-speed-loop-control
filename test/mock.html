@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; height: 400px; background: #030303; color: #aaa; font: 12px Roboto, Arial, sans-serif; }
+  ytmusic-player-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 72px; display: flex; align-items: center; justify-content: space-between; background: #212121; }
+  ytmusic-player-bar div { display: flex; align-items: center; gap: 8px; }
+  yt-icon-button button { width: 36px; height: 36px; border: 0; background: transparent; color: #fff; }
+  #progress-bar { position: absolute; top: -15px; left: 0; right: 0; height: 32px; }
+  #progress-bar #sliderContainer { display: block; position: relative; height: 32px; }
+  #progress-bar i { position: absolute; top: 15px; left: 0; right: 0; height: 2px; background: #555; }
+</style>
+<div id="movie_player"></div>
+<ytmusic-player-bar onclick="window.barClicks = (window.barClicks || 0) + 1">
+  <div>
+    <div class="left-controls-buttons"><yt-icon-button class="previous-button"><button>⏮</button></yt-icon-button><yt-icon-button><button>▶</button></yt-icon-button><yt-icon-button class="next-button"><button>⏭</button></yt-icon-button></div>
+    <span class="time-info">0:01 / 0:10</span>
+  </div>
+  <div><span class="title">One</span><span class="byline">Someone • 1M views</span></div>
+  <div class="right-controls-buttons"><yt-icon-button><button>🔊</button></yt-icon-button><yt-icon-button class="repeat"><button>R</button></yt-icon-button></div>
+  <div id="progress-bar"><div id="sliderContainer"><i></i></div></div>
+</ytmusic-player-bar>

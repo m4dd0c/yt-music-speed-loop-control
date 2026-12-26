@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Practice Controls for YouTube Music",
+  "version": "0.1.0",
+  "description": "Playback speed, pitch preservation and A-B looping for YouTube Music.",
+  "content_scripts": [
+    {
+      "matches": ["https://music.youtube.com/*"],
+      "js": ["src/content.js"],
+      "css": ["src/content.css"]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": { "id": "yt-music-practice-controls@m4dd0c", "strict_min_version": "128.0" }
+  }
+}
